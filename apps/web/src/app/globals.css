@@ -1,0 +1,58 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: 210 33% 98%;
+  --foreground: 222 47% 11%;
+  --card: 0 0% 100%;
+  --card-foreground: 222 47% 11%;
+  --primary: 198 93% 38%;
+  --primary-foreground: 210 40% 98%;
+  --muted: 210 28% 94%;
+  --muted-foreground: 215 18% 42%;
+  --border: 214 25% 88%;
+  --destructive: 0 78% 52%;
+  --destructive-foreground: 210 40% 98%;
+  --warning: 38 92% 45%;
+  --success: 158 72% 36%;
+  --ai: 262 78% 56%;
+}
+
+.dark {
+  --background: 220 42% 5%;
+  --foreground: 210 40% 96%;
+  --card: 218 38% 8%;
+  --card-foreground: 210 40% 96%;
+  --primary: 192 95% 48%;
+  --primary-foreground: 220 42% 5%;
+  --muted: 217 32% 13%;
+  --muted-foreground: 215 20% 62%;
+  --border: 216 28% 17%;
+  --destructive: 0 78% 58%;
+  --destructive-foreground: 210 40% 98%;
+  --warning: 38 92% 50%;
+  --success: 158 72% 42%;
+  --ai: 262 83% 66%;
+}
+
+body {
+  background-color: hsl(var(--background));
+  color: hsl(var(--foreground));
+  font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

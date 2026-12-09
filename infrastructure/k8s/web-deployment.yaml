@@ -1,0 +1,48 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: tracemind-web
+  namespace: tracemind
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: tracemind-web
+  template:
+    metadata:
+      labels:
+        app: tracemind-web
+    spec:
+      containers:
+        - name: web
+          image: tracemind-web:latest
+          ports:
+            - containerPort: 3000
+          envFrom:
+            - configMapRef:
+                name: tracemind-config
+          readinessProbe:
+            httpGet:
+              path: /welcome
+              port: 3000
+            initialDelaySeconds: 10
+            periodSeconds: 10
+          resources:
+            requests:
+              cpu: 100m
+              memory: 256Mi
+            limits:
+              cpu: 500m
+              memory: 512Mi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: tracemind-web
+  namespace: tracemind
+spec:
+  selector:
+    app: tracemind-web
+  ports:
+    - port: 3000
+      targetPort: 3000

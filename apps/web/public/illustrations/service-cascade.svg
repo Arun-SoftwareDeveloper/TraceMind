@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 340" fill="none">
+  <rect width="680" height="340" rx="16" fill="#06090F"/>
+  <rect x="1" y="1" width="678" height="338" rx="15" stroke="#1E293B" stroke-width="2"/>
+  <text x="28" y="36" fill="#94A3B8" font-family="monospace" font-size="12" font-weight="600">TRACEMIND — DISTRIBUTED FAILURE &amp; CASCADE CORRELATION</text>
+  <!-- Nodes -->
+  <rect x="36" y="130" width="130" height="64" rx="10" fill="#0B111B" stroke="#00D1FF" stroke-width="2"/>
+  <text x="101" y="158" text-anchor="middle" fill="#F8FAFC" font-family="monospace" font-size="12" font-weight="700">api-gateway</text>
+  <text x="101" y="177" text-anchor="middle" fill="#F59E0B" font-family="monospace" font-size="10">500 / 504 Cascade</text>
+
+  <rect x="260" y="66" width="146" height="64" rx="10" fill="#0B111B" stroke="#10B981" stroke-width="2"/>
+  <text x="333" y="94" text-anchor="middle" fill="#F8FAFC" font-family="monospace" font-size="12" font-weight="700">auth-service</text>
+  <text x="333" y="113" text-anchor="middle" fill="#10B981" font-family="monospace" font-size="10">HEALTHY (12ms)</text>
+
+  <rect x="260" y="196" width="146" height="64" rx="10" fill="#0B111B" stroke="#EF4444" stroke-width="2.5"/>
+  <text x="333" y="224" text-anchor="middle" fill="#F8FAFC" font-family="monospace" font-size="12" font-weight="700">payment-service</text>
+  <text x="333" y="243" text-anchor="middle" fill="#EF4444" font-family="monospace" font-size="10">CRITICAL (Pool Timeout)</text>
+
+  <rect x="500" y="196" width="144" height="64" rx="10" fill="#0B111B" stroke="#EF4444" stroke-dasharray="5 4" stroke-width="2"/>
+  <text x="572" y="224" text-anchor="middle" fill="#F8FAFC" font-family="monospace" font-size="12" font-weight="700">pg-primary</text>
+  <text x="572" y="243" text-anchor="middle" fill="#EF4444" font-family="monospace" font-size="10">50/50 Connections</text>
+
+  <!-- Edges -->
+  <path d="M166 148 L260 98" stroke="#10B981" stroke-width="2"/>
+  <path d="M166 176 L260 226" stroke="#EF4444" stroke-width="2.5"/>
+  <path d="M406 228 L500 228" stroke="#EF4444" stroke-width="2.5"/>
+  <text x="333" y="306" text-anchor="middle" fill="#64748B" font-family="sans-serif" font-size="11">Correlated via Trace ID TRC-102 • Evidence LOG-1004, LOG-1005</text>
+</svg>

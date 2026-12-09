@@ -1,0 +1,56 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: tracemind-api
+  namespace: tracemind
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: tracemind-api
+  template:
+    metadata:
+      labels:
+        app: tracemind-api
+    spec:
+      containers:
+        - name: api
+          image: tracemind-api:latest
+          ports:
+            - containerPort: 4000
+          envFrom:
+            - configMapRef:
+                name: tracemind-config
+            - secretRef:
+                name: tracemind-secrets
+          livenessProbe:
+            httpGet:
+              path: /api/health
+              port: 4000
+            initialDelaySeconds: 15
+            periodSeconds: 20
+          readinessProbe:
+            httpGet:
+              path: /api/health
+              port: 4000
+            initialDelaySeconds: 10
+            periodSeconds: 10
+          resources:
+            requests:
+              cpu: 150m
+              memory: 256Mi
+            limits:
+              cpu: 500m
+              memory: 512Mi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: tracemind-api
+  namespace: tracemind
+spec:
+  selector:
+    app: tracemind-api
+  ports:
+    - port: 4000
+      targetPort: 4000

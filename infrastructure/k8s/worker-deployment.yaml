@@ -1,0 +1,30 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: tracemind-worker
+  namespace: tracemind
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: tracemind-worker
+  template:
+    metadata:
+      labels:
+        app: tracemind-worker
+    spec:
+      containers:
+        - name: worker
+          image: tracemind-worker:latest
+          envFrom:
+            - configMapRef:
+                name: tracemind-config
+            - secretRef:
+                name: tracemind-secrets
+          resources:
+            requests:
+              cpu: 150m
+              memory: 256Mi
+            limits:
+              cpu: 500m
+              memory: 512Mi
