@@ -25,22 +25,6 @@ services:
       timeout: 5s
       retries: 5
 
-  minio:
-    image: minio/minio:latest
-    container_name: tracemind-minio
-    restart: unless-stopped
-    command: server /data --console-address ":9001"
-    environment:
-      MINIO_ROOT_USER: ${S3_ACCESS_KEY:-minioadmin}
-      MINIO_ROOT_PASSWORD: ${S3_SECRET_KEY:-minioadmin}
-    volumes:
-      - minio_data:/data
-    healthcheck:
-      test: ['CMD', 'mc', 'ready', 'local']
-      interval: 15s
-      timeout: 5s
-      retries: 5
-
   api:
     build:
       context: .
@@ -54,15 +38,14 @@ services:
       API_PORT: 4000
       MONGODB_URI: ${MONGODB_URI:-mongodb://mongodb:27017/tracemind}
       REDIS_URL: redis://redis:6379
-      S3_ENDPOINT: http://minio:9000
-      S3_ACCESS_KEY: ${S3_ACCESS_KEY:-minioadmin}
-      S3_SECRET_KEY: ${S3_SECRET_KEY:-minioadmin}
-      S3_FORCE_PATH_STYLE: 'true'
+      S3_ENDPOINT: ''
       CORS_ORIGIN: ${CORS_ORIGIN}
       JWT_ACCESS_SECRET: ${JWT_ACCESS_SECRET}
       JWT_REFRESH_SECRET: ${JWT_REFRESH_SECRET}
       DEMO_RECRUITER_EMAIL: ${DEMO_RECRUITER_EMAIL:-nexusoperations001@gmail.com}
       DEMO_RECRUITER_PASSWORD: ${DEMO_RECRUITER_PASSWORD}
+    volumes:
+      - uploads_data:/app/.data/uploads
     depends_on:
       mongodb:
         condition: service_healthy
@@ -81,10 +64,9 @@ services:
       NODE_ENV: production
       MONGODB_URI: ${MONGODB_URI:-mongodb://mongodb:27017/tracemind}
       REDIS_URL: redis://redis:6379
-      S3_ENDPOINT: http://minio:9000
-      S3_ACCESS_KEY: ${S3_ACCESS_KEY:-minioadmin}
-      S3_SECRET_KEY: ${S3_SECRET_KEY:-minioadmin}
-      S3_FORCE_PATH_STYLE: 'true'
+      S3_ENDPOINT: ''
+    volumes:
+      - uploads_data:/app/.data/uploads
     depends_on:
       mongodb:
         condition: service_healthy
@@ -125,6 +107,6 @@ services:
 volumes:
   mongodb_data:
   redis_data:
-  minio_data:
+  uploads_data:
   caddy_data:
   caddy_config:
