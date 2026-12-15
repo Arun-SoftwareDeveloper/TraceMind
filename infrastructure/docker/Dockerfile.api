@@ -11,6 +11,7 @@ RUN npm install
 
 COPY packages ./packages
 COPY apps/api ./apps/api
+COPY scripts ./scripts
 
 RUN npm run build --workspace=packages/types \
   && npm run build --workspace=packages/validation \
