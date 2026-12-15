@@ -1,0 +1,15 @@
+{$DOMAIN_NAME:tracemind.localhost} {
+  encode gzip
+
+  handle /api/* {
+    reverse_proxy api:4000
+  }
+
+  handle /socket.io/* {
+    reverse_proxy api:4000
+  }
+
+  handle {
+    reverse_proxy web:3000
+  }
+}

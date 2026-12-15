@@ -12,6 +12,11 @@ RUN npm install
 COPY packages ./packages
 COPY apps/web ./apps/web
 
+ARG NEXT_PUBLIC_API_URL=/api
+ARG NEXT_PUBLIC_WS_URL=
+ENV NEXT_PUBLIC_API_URL=$NEXT_PUBLIC_API_URL
+ENV NEXT_PUBLIC_WS_URL=$NEXT_PUBLIC_WS_URL
+
 RUN npm run build --workspace=packages/types \
   && npm run build --workspace=packages/validation \
   && npm run build --workspace=packages/shared \
